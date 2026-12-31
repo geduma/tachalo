@@ -1,0 +1,73 @@
+/* Geduma Kids Library — Coloring hub page (pure CSS).
+   H5 US-1/US-2: bilingual-stable sizing, exactly 2 columns.
+   H6 US-3/US-4: compact content-sized sketchbook-tab cards with previews. */
+
+.coloring-hub {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: max(var(--space-5), env(safe-area-inset-top))
+    max(var(--space-4), env(safe-area-inset-right)) var(--island-clearance)
+    max(var(--space-4), env(safe-area-inset-left));
+  padding-bottom: var(--island-clearance);
+}
+
+.coloring-hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-2) 0 var(--space-6);
+}
+
+.coloring-hub-header > div {
+  min-width: 0;
+}
+
+.coloring-hub-title {
+  overflow-wrap: break-word;
+  font-size: var(--font-size-xl);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: var(--line-height-tight);
+  margin: 0;
+}
+
+.coloring-hub-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-1) 0 0;
+}
+
+.coloring-hub-body {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* H5 US-2: exactly 2 columns on every breakpoint. */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--size-gap-md);
+  margin-bottom: var(--space-6);
+  align-items: stretch;
+}
+
+.category-grid > li {
+  display: flex;
+}
+
+@media (min-width: 1024px) {
+  .coloring-hub {
+    padding: var(--space-8) var(--space-6) var(--island-clearance);
+    padding-bottom: var(--island-clearance);
+  }
+  .category-grid {
+    gap: var(--size-gap-lg);
+  }
+}

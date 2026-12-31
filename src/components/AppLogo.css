@@ -1,0 +1,7 @@
+/* Geduma Kids Library — decorative in-app brand mark (pure CSS). */
+
+.hub-logo,
+.coloring-hub-logo {
+  display: block;
+  flex-shrink: 0;
+}

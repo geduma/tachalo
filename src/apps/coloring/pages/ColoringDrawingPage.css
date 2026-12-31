@@ -1,0 +1,530 @@
+/* Geduma Kids Library — Drawing workspace (pure CSS).
+   H7 US-1 + H10: full-viewport workspace; 16:9 canvas sized from stage container.
+   H7 US-5: forced visual landscape via rotated root; all overlays inside the
+   workspace use position: absolute and anchor visual bottom to local bottom.
+   H7 US-3/US-7: touch-action: none only on ink surfaces (.canvas-wrap,
+   .paint-canvas); every button and control allows pan-x pan-y. */
+
+.coloring-drawing {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.coloring-drawing.color-drawing--rotated {
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  width: 100dvh;
+  height: 100vw;
+  transform-origin: 0 0;
+  transform: translateX(100vw) rotate(90deg);
+  overflow: hidden;
+}
+
+.coloring-drawing.not-found {
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 100vh;
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Floating header badge in the empty side margin ---------- */
+.coloring-drawing-header {
+  position: absolute;
+  top: max(6px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  z-index: 5;
+  display: block;
+  min-height: 0;
+  max-width: min(200px, 30vw);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+  text-align: left;
+  background: var(--paper-sheet);
+  background: color-mix(in oklch, var(--paper-sheet) 88%, transparent);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.coloring-drawing-heading {
+  text-align: left;
+}
+
+.coloring-drawing-title {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.coloring-drawing-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  line-height: 1.2;
+  margin: 1px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Stage + 16:9 canvas (island clearance reserved) ---------- */
+.coloring-drawing-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.coloring-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  padding: 0 0 calc(58px + env(safe-area-inset-bottom));
+}
+
+.canvas-wrap {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--paper-sheet);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  box-shadow: var(--shadow);
+}
+
+@supports (width: 1cqw) {
+  .canvas-wrap {
+    width: min(100cqw, calc(100cqh * 16 / 9));
+    height: min(100cqh, calc(100cqw * 9 / 16));
+  }
+}
+
+.paint-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--paper-sheet);
+  touch-action: none;
+}
+
+/* Centered 1:1 line-art overlay matching the 720x720 rasterized artwork. */
+.line-art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---------- Floating Dynamic Island (anchored at local bottom) ---------- */
+.coloring-island {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(4px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Only the pill, tray and cards capture touches; sides stay paintable. */
+.coloring-island > * {
+  pointer-events: auto;
+}
+
+.coloring-island-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--paper-sheet);
+  background: color-mix(in oklch, var(--paper-sheet) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 10px 28px oklch(25% 0.025 285 / 0.15),
+    var(--shadow-lg);
+}
+
+.coloring-island-action {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: pan-x pan-y;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out,
+    transform 0.12s ease-out;
+}
+
+.coloring-island-action:hover:not(:disabled) {
+  background: var(--color-muted-bg);
+}
+
+.coloring-island-action:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.coloring-island-action:disabled {
+  opacity: 0.38;
+}
+
+.coloring-island-action--active,
+.coloring-island-action--active:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: var(--paper-sheet);
+  border-color: var(--color-accent);
+}
+
+.coloring-island-action--warn {
+  color: var(--status-danger);
+}
+
+.coloring-island-action--warn:hover:not(:disabled) {
+  background: var(--status-danger-wash);
+}
+
+/* ---------- Expanded non-modal tray directly above pill ---------- */
+.coloring-tray {
+  width: 532px;
+  max-width: calc(100% - var(--space-4));
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--paper-sheet);
+  background: color-mix(in oklch, var(--paper-sheet) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 12px 32px oklch(25% 0.025 285 / 0.14),
+    var(--shadow-lg);
+  touch-action: pan-x pan-y;
+  animation: coloring-island-expand 0.18s ease-out;
+}
+
+.coloring-tray-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+
+.coloring-tool-row,
+.coloring-size-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.coloring-size-row {
+  margin-left: auto;
+}
+
+.coloring-tool-button,
+.coloring-size-button {
+  height: 44px;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--paper-sheet);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: pan-x pan-y;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+
+.coloring-tool-button {
+  /* Fixed slot width keeps es/en tool buttons from resizing. */
+  width: 72px;
+  min-width: 72px;
+  padding: 0 4px;
+}
+
+.coloring-size-button {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+
+.coloring-size-button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.coloring-tool-button:hover,
+.coloring-size-button:hover:not(:disabled) {
+  background: var(--color-muted-bg);
+}
+
+.coloring-tool-button--active,
+.coloring-tool-button--active:hover,
+.coloring-size-button--active,
+.coloring-size-button--active:hover:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--paper-sheet);
+}
+
+.coloring-tray-collapse {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--paper-tray);
+  color: var(--color-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: pan-x pan-y;
+}
+
+.coloring-tray-collapse:hover {
+  background: var(--color-border);
+}
+
+/* 8 x 2 grid of 44px swatch targets */
+.coloring-color-row {
+  display: grid;
+  grid-template-columns: repeat(8, 44px);
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.coloring-color-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--color-border);
+  cursor: pointer;
+  touch-action: pan-x pan-y;
+  transition: transform 0.12s ease-out, box-shadow 0.15s ease-out;
+}
+
+.coloring-color-button:hover {
+  transform: scale(1.06);
+}
+
+.coloring-color-button--active {
+  box-shadow:
+    0 0 0 2px var(--paper-sheet),
+    0 0 0 4px var(--color-accent);
+}
+
+/* ---------- Clear All inline confirmation card inside island ---------- */
+.coloring-confirm-card {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: calc(100% - var(--space-4));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--paper-sheet);
+  border: 1px solid var(--status-danger-line);
+  box-shadow:
+    0 12px 32px oklch(25% 0.025 285 / 0.14),
+    var(--shadow-lg);
+  touch-action: pan-x pan-y;
+  animation: coloring-island-expand 0.16s ease-out;
+}
+
+.coloring-confirm-text {
+  font-size: var(--font-size-sm);
+  font-weight: 750;
+  color: var(--color-text);
+  margin: 0;
+  padding-right: var(--space-2);
+}
+
+.coloring-confirm-actions {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-2);
+}
+
+.coloring-confirm-button {
+  /* Fixed widths keep es and en slots identical. */
+  width: 112px;
+  min-width: 112px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--paper-sheet);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: pan-x pan-y;
+}
+
+.coloring-confirm-button:hover {
+  background: var(--color-muted-bg);
+}
+
+.coloring-confirm-button--danger,
+.coloring-confirm-button--danger:hover {
+  width: 152px;
+  min-width: 152px;
+  background: var(--status-danger);
+  border-color: var(--status-danger);
+  color: var(--paper-sheet);
+}
+
+/* ---------- Storage error banner (absolute inside rotated workspace) ---------- */
+.coloring-storage-error {
+  position: absolute;
+  top: calc(46px + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 50;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: calc(100% - var(--space-6));
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  background: var(--status-danger-wash);
+  border: 1px solid var(--status-danger-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: var(--status-danger);
+  touch-action: pan-x pan-y;
+}
+
+.coloring-storage-error [role='img'] {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.coloring-storage-error-message {
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.coloring-storage-error-close {
+  min-width: 76px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--status-danger-line);
+  background: var(--paper-sheet);
+  color: var(--status-danger);
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: pan-x pan-y;
+}
+
+@keyframes coloring-island-expand {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coloring-tray,
+  .coloring-confirm-card {
+    animation: none;
+  }
+
+  .coloring-island-action,
+  .coloring-tool-button,
+  .coloring-size-button,
+  .coloring-color-button {
+    transition: none;
+  }
+}

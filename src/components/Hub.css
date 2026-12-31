@@ -1,0 +1,185 @@
+/* Geduma Kids Library — Hub styles (pure CSS).
+   H5 US-1: fixed control sizes so es↔en never resizes components.
+   H5 US-2: exactly 2 columns on mobile and desktop.
+   H6 US-3/US-4: warm paper craft-table identity, content-sized cards. */
+
+.hub {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: max(var(--space-5), env(safe-area-inset-top))
+    max(var(--space-4), env(safe-area-inset-right)) var(--island-clearance)
+    max(var(--space-4), env(safe-area-inset-left));
+  padding-bottom: var(--island-clearance);
+}
+
+.hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-2) 0 var(--space-6);
+}
+
+.hub-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: var(--font-size-xl);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: var(--line-height-tight);
+}
+
+.hub-body {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.hub-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+/* H5 US-2: exactly 2 columns on every breakpoint. */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--size-gap-md);
+  align-items: stretch;
+}
+
+.app-grid > li {
+  display: flex;
+}
+
+/* Content-sized sketchbook cards: no fixed height (H6 US-4). */
+.app-card {
+  flex: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  min-width: var(--size-card-min-width);
+  touch-action: pan-x pan-y;
+  transition: box-shadow 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.app-card:not(.app-card--disabled):hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.app-card:not(.app-card--disabled):active {
+  transform: scale(0.98);
+}
+
+.app-card--disabled {
+  opacity: 0.72;
+  background: var(--color-muted-bg);
+  box-shadow: none;
+}
+
+.app-card-icon {
+  font-size: 36px;
+  line-height: 1.1;
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background: var(--crayon-wash);
+  margin-bottom: var(--space-1);
+}
+
+.app-card--disabled .app-card-icon {
+  background: var(--color-surface);
+}
+
+.app-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+}
+
+.app-card-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.app-card-badge {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-muted-bg);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.app-card-button {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--paper-sheet);
+  cursor: pointer;
+  min-width: var(--size-button-min);
+  min-height: var(--size-button-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+  touch-action: pan-x pan-y;
+  transition: background 0.15s ease-out, transform 0.12s ease-out;
+}
+
+.app-card-button:hover {
+  background: var(--color-accent-hover);
+}
+
+.app-card-button:active {
+  transform: scale(0.97);
+}
+
+/* Desktop: roomier craft-table layout, 2 columns preserved. */
+@media (min-width: 1024px) {
+  .hub {
+    padding: var(--space-8) var(--space-6) var(--island-clearance);
+    padding-bottom: var(--island-clearance);
+  }
+  .hub-header,
+  .hub-body {
+    max-width: 1040px;
+  }
+  .app-grid {
+    gap: var(--size-gap-lg);
+  }
+  .app-card {
+    padding: var(--space-6);
+  }
+}

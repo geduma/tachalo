@@ -1,0 +1,8 @@
+/* Geduma Kids Library — App card component overrides (pure CSS).
+   Compact content sizing and touch-safe surfaces live in Hub.css. */
+
+.app-card {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}

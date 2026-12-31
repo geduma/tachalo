@@ -1,0 +1,124 @@
+/* Geduma Kids Library — Category card with representative SVG preview (pure CSS).
+   Signature: a sketchbook tab — paper preview sheet with a crayon-chip badge. */
+
+.category-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid
+    color-mix(in oklch, var(--category-accent) 22%, var(--color-border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3);
+  min-width: var(--size-card-min-width);
+  touch-action: pan-x pan-y;
+  transition: box-shadow 0.15s ease-out, transform 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+
+.category-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: color-mix(in oklch, var(--category-accent) 48%, var(--color-border));
+}
+
+.category-card:active {
+  transform: scale(0.98);
+}
+
+.category-card-link {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+}
+
+.category-card-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 140px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  overflow: hidden;
+}
+
+.category-card-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Decorative placeholder for blank-canvas categories without an SVG preview. */
+.category-card-blank-glyph {
+  font-size: 52px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Crayon-chip tab in the corner of the preview sheet. */
+.category-card-icon {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  font-size: 16px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--category-tint);
+  border: 1px solid color-mix(in oklch, var(--category-accent) 28%, transparent);
+}
+
+.category-card-footer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.category-card-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.category-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  /* Fixed two-line slot keeps es↔en card heights identical (H5 US-1). */
+  min-height: calc(2 * 1.15em);
+}
+
+.category-card-count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+  min-height: 1.4em;
+}
+
+@media (min-width: 1024px) {
+  .category-card {
+    padding: var(--space-4);
+  }
+  .category-card-preview {
+    max-height: 180px;
+  }
+}

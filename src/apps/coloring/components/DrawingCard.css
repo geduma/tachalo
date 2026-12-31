@@ -1,0 +1,125 @@
+/* Geduma Kids Library — Drawing card with its own SVG preview (pure CSS).
+   Fixed 1:1 preview box prevents layout shift; H6 US-4 content-sized cards. */
+
+.drawing-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid
+    color-mix(
+      in oklch,
+      var(--category-accent) 16%,
+      var(--color-border)
+    );
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3);
+  min-width: var(--size-card-min-width);
+  touch-action: pan-x pan-y;
+  transition: box-shadow 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.drawing-card:not(.drawing-card--disabled):hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.drawing-card:not(.drawing-card--disabled):active {
+  transform: scale(0.98);
+}
+
+.drawing-card-link,
+.drawing-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+}
+
+.drawing-card-preview {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--paper-sheet);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  overflow: hidden;
+}
+
+.drawing-card-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Decorative placeholder for ready blank-canvas items without line art. */
+.drawing-card-blank-glyph {
+  font-size: 44px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.drawing-card-preview--empty {
+  background: var(--paper-sheet);
+  border-style: dashed;
+}
+
+.drawing-card-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.drawing-card-footer {
+  display: flex;
+  align-items: center;
+}
+
+.drawing-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  /* Fixed two-line slot keeps es↔en card heights identical (H5 US-1). */
+  min-height: calc(2 * 1.15em);
+  flex: 1;
+}
+
+.drawing-card--disabled {
+  opacity: 0.7;
+  background: var(--color-muted-bg);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.drawing-card--disabled .drawing-card-title {
+  min-height: 0;
+}
+
+.drawing-card-badge {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .drawing-card {
+    padding: var(--space-4);
+  }
+}

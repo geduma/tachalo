@@ -1,0 +1,285 @@
+/* Kids Library — Design tokens and base styles (pure CSS).
+   Visual direction: a sunlit child's craft table — warm sketchbook paper,
+   graphite ink, and a single vermilion crayon accent. Apple HIG foundation:
+   clarity, deference to the artwork, layered depth, 44px minimum targets. */
+
+:root {
+  /* ── Primitive OKLCH palette (sunlit craft table) ── */
+  --oklch-ink: oklch(25% 0.025 285);
+  --oklch-white: oklch(100% 0 0);
+  --oklch-red: oklch(55% 0.21 30);
+  --oklch-orange: oklch(67% 0.19 45);
+  --oklch-yellow: oklch(85% 0.17 90);
+  --oklch-lime: oklch(77% 0.17 126);
+  --oklch-green: oklch(65% 0.18 146);
+  --oklch-teal: oklch(70% 0.13 180);
+  --oklch-sky: oklch(77% 0.14 228);
+  --oklch-indigo: oklch(62% 0.21 262);
+  --oklch-violet: oklch(66% 0.2 290);
+  --oklch-pink: oklch(70% 0.2 350);
+  --oklch-gray: oklch(70% 0.015 80);
+
+  /* ── Domain palette (sunlit cream paper + crayon box) ──
+     Verified WCAG AA: graphite on white 16:1 / on paper 14.6:1,
+     graphite-soft on white 8.1:1 / on paper 7.4:1,
+     crayon-vermilion on white 5.39:1 / on paper 4.92:1 (white text 5.39:1),
+     vermilion-deep hover with white 7.6:1. */
+  --paper: oklch(96.8% 0.022 85);
+  --paper-sheet: oklch(100% 0 0);
+  --paper-tray: oklch(93.5% 0.03 75);
+  --graphite: oklch(25% 0.025 285);
+  --graphite-soft: oklch(43% 0.025 285);
+  --hairline: oklch(89% 0.02 80);
+  --crayon-vermilion: oklch(55% 0.21 30);
+  --crayon-vermilion-deep: oklch(47% 0.19 30);
+  --crayon-wash: oklch(94.5% 0.035 30);
+  --crayon-amber: oklch(76% 0.15 78);
+  --crayon-mint: oklch(72% 0.13 162);
+  --crayon-sky: oklch(72% 0.13 235);
+  --crayon-violet: oklch(66% 0.16 292);
+  --crayon-rose: oklch(72% 0.16 353);
+  --status-danger: oklch(50% 0.19 25);
+  --status-danger-wash: oklch(95.5% 0.025 25);
+  --status-danger-line: oklch(84% 0.075 25);
+
+  /* ── Semantic tokens (components consume these) ── */
+  --color-bg: var(--paper);
+  --color-surface: var(--paper-sheet);
+  --color-text: var(--graphite);
+  --color-text-muted: var(--graphite-soft);
+  --color-border: var(--hairline);
+  --color-accent: var(--crayon-vermilion);
+  --color-accent-hover: var(--crayon-vermilion-deep);
+  --color-muted-bg: var(--paper-tray);
+
+  /* ── Per-category accent/tint pairs (10 distinct hues, all ≥4.5:1 on white) ── */
+  --cat-animals-accent: oklch(49% 0.12 68);
+  --cat-animals-tint: oklch(95% 0.038 68);
+  --cat-vehicles-accent: oklch(50% 0.19 255);
+  --cat-vehicles-tint: oklch(95% 0.06 255);
+  --cat-fruits-accent: oklch(52% 0.21 22);
+  --cat-fruits-tint: oklch(95% 0.067 22);
+  --cat-nature-accent: oklch(45% 0.13 145);
+  --cat-nature-tint: oklch(95% 0.042 145);
+  --cat-dinosaurs-accent: oklch(46% 0.11 170);
+  --cat-dinosaurs-tint: oklch(95% 0.035 170);
+  --cat-ocean-accent: oklch(49% 0.14 215);
+  --cat-ocean-tint: oklch(95% 0.045 215);
+  --cat-space-accent: oklch(48% 0.18 285);
+  --cat-space-tint: oklch(95% 0.058 285);
+  --cat-farm-accent: oklch(49% 0.15 45);
+  --cat-farm-tint: oklch(95% 0.048 45);
+  --cat-sweets-accent: oklch(51% 0.2 350);
+  --cat-sweets-tint: oklch(95% 0.064 350);
+  --cat-toys-accent: oklch(50% 0.2 320);
+  --cat-toys-tint: oklch(95% 0.064 320);
+
+  --category-accent: var(--color-accent);
+  --category-tint: var(--crayon-wash);
+
+  /* ── Floating list islands ── */
+  --island-height: 72px;
+  --island-clearance: calc(88px + env(safe-area-inset-bottom));
+
+  /* ── Spacing scale (8pt rhythm) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ── Fixed size tokens (bilingual sizing, 2-column grid, 44px targets) ── */
+  --size-button-min: 44px;
+  --size-button-min-width: 140px;
+  --size-select-min-width: 130px;
+  --size-card-min-width: 150px;
+  --size-gap-sm: 8px;
+  --size-gap-md: 14px;
+  --size-gap-lg: 24px;
+
+  /* ── Concentric shape + layered elevation tokens ── */
+  --radius-sm: 10px;
+  --radius: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px oklch(24% 0.018 273 / 0.06);
+  --shadow: 0 2px 8px oklch(24% 0.018 273 / 0.07);
+  --shadow-lg: 0 6px 16px oklch(24% 0.018 273 / 0.09);
+
+  /* ── Typography ── */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+  --line-height-tight: 1.15;
+}
+
+[data-category='animals'] {
+  --category-accent: var(--cat-animals-accent);
+  --category-tint: var(--cat-animals-tint);
+}
+[data-category='vehicles'] {
+  --category-accent: var(--cat-vehicles-accent);
+  --category-tint: var(--cat-vehicles-tint);
+}
+[data-category='fruits'] {
+  --category-accent: var(--cat-fruits-accent);
+  --category-tint: var(--cat-fruits-tint);
+}
+[data-category='nature'] {
+  --category-accent: var(--cat-nature-accent);
+  --category-tint: var(--cat-nature-tint);
+}
+[data-category='dinosaurs'] {
+  --category-accent: var(--cat-dinosaurs-accent);
+  --category-tint: var(--cat-dinosaurs-tint);
+}
+[data-category='ocean'] {
+  --category-accent: var(--cat-ocean-accent);
+  --category-tint: var(--cat-ocean-tint);
+}
+[data-category='space'] {
+  --category-accent: var(--cat-space-accent);
+  --category-tint: var(--cat-space-tint);
+}
+[data-category='farm'] {
+  --category-accent: var(--cat-farm-accent);
+  --category-tint: var(--cat-farm-tint);
+}
+[data-category='sweets'] {
+  --category-accent: var(--cat-sweets-accent);
+  --category-tint: var(--cat-sweets-tint);
+}
+[data-category='toys'] {
+  --category-accent: var(--cat-toys-accent);
+  --category-tint: var(--cat-toys-tint);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+/* US-5 / US-7: no text or element selection, no callouts, no accidental zoom. */
+html,
+body,
+#root,
+button,
+a,
+select,
+canvas,
+img,
+label,
+[role='button'] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body,
+#root {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Single-finger panning always works on interactive and list surfaces; pinch
+   and double-tap zoom stay disabled via touch-action and viewport meta. Ink
+   surfaces opt out with touch-action: none on .canvas-wrap / .paint-canvas. */
+button,
+a,
+select,
+label,
+[role='button'] {
+  touch-action: pan-x pan-y;
+}
+
+ul,
+.app-grid,
+.category-grid,
+.drawing-grid {
+  touch-action: pan-x pan-y;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
